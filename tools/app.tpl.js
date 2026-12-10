@@ -7,15 +7,17 @@ const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}, safeW
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // 语言：?lang=zh|en 或 #zh / #en 指定；否则跟随系统语言。片子本身是英文对白 + 中英双语字幕（画面内）。
 const Q=new URLSearchParams(location.search).get('lang')||location.hash.slice(1);
-const EN=Q==='en'?true:Q==='zh'?false:!/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');
+// 中文模式：中英双语字幕版；EN 模式：纯英文字幕版（画面内文字也换成英文）。右上角「中 / EN」或作品集切换语言时会带着当前进度切过去。
+let EN=Q==='en'?true:Q==='zh'?false:!/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');
 const T=(zh,en)=>EN?en:zh;
-document.body.classList.toggle('en-only',EN);document.documentElement.lang=EN?'en':'zh-CN';document.title=T('咪替我上班','Mii Works for Me');
+function applyLang(){document.body.classList.toggle('en-only',EN);document.documentElement.lang=EN?'en':'zh-CN';document.title=T('咪替我上班','Mii Works for Me');}
+applyLang();
 const v=$('v'), KEY='mwfm-v1';
-let cur=-1, uiTimer=0, countTimer=0, dragging=false;
+let cur=-1, curLang=null, uiTimer=0, countTimer=0, dragging=false;
 let seen=new Set(JSON.parse(safeRead(KEY+'-seen')||'[]'));
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 const title=e=>T(e.zh,e.en);
-const src=i=>'ep/'+EPS[i].ep+'.mp4?v='+VER;
+const src=i=>(EN?'ep/en/':'ep/')+EPS[i].ep+'.mp4?v='+VER;
 function body(cls,on){document.body.classList.toggle(cls,on);}
 function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,1800);}
 function showUI(ms=2600){body('ui',true);clearTimeout(uiTimer);if(!v.paused)uiTimer=setTimeout(()=>body('ui',false),ms);}
@@ -27,7 +29,7 @@ function hideCards(){['startCard','epCard','endCard'].forEach(id=>$(id).hidden=t
 function play(i,{at=0}={}){
   if(i<0||i>=EPS.length)return;
   hideCards();openMenu(false);
-  if(i!==cur){cur=i;v.src=src(i);}
+  if(i!==cur||curLang!==EN){cur=i;curLang=EN;v.src=src(i);}
   else if(at===0)v.currentTime=0;
   if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at;},{once:true});
   $('epName').textContent=EPS[i].ep+' · '+title(EPS[i]);
@@ -80,7 +82,21 @@ $('epGo').onclick=()=>play(+$('epGo').dataset.i);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false);else if(e.key===' '&&document.body.classList.contains('playing')&&e.target===document.body){e.preventDefault();toggle();}});
 // 继续上次看到的那一集
 const last=+safeRead(KEY+'-ep');
-if(last>0&&last<EPS.length){const b=$('continueBtn');b.hidden=false;b.textContent=T(`继续看第 ${last+1} 集`,`Continue · Episode ${last+1}`);b.onclick=()=>play(last);}
+function continueLabel(){if(last>0&&last<EPS.length){const b=$('continueBtn');b.hidden=false;b.textContent=T(`继续看第 ${last+1} 集`,`Continue · Episode ${last+1}`);b.onclick=()=>play(last);}}
+continueLabel();
+// 切换语言：换成另一种字幕的同一集，接着当前时间点播（暂停就保持暂停）
+function setLang(en){
+  en=!!en;if(en===EN)return;EN=en;applyLang();renderList();continueLabel();
+  if(cur>=0){$('epName').textContent=EPS[cur].ep+' · '+title(EPS[cur]);
+    if(!$('epCard').hidden){const n=+$('epGo').dataset.i;$('epT').textContent=EN?EPS[n].en:EPS[n].zh;$('epTe').textContent=EN?'':EPS[n].en;$('epTe').hidden=EN;$('epDone').textContent=T(`第 ${cur+1} 集 · 看完了`,`Episode ${cur+1} · done`);}
+    if(document.body.classList.contains('playing')){const t=v.currentTime,was=!v.paused;curLang=EN;v.src=src(cur);
+      v.addEventListener('loadedmetadata',()=>{v.currentTime=t;if(was){const p=v.play();if(p)p.catch(()=>{});}},{once:true});}
+  }
+  toast(T('已切换：中英双语字幕','Switched to English subtitles'));
+}
+$('langBtn').onclick=e=>{e.stopPropagation();setLang(!EN);};
+// 作品集切换语言时发来 {type:'vicky-language', lang:'zh'|'en'}
+addEventListener('message',e=>{const d=e.data;if(d&&d.type==='vicky-language'&&(d.lang==='en'||d.lang==='zh'))setLang(d.lang==='en');});
 // 链接里带 #ep=5 / ?ep=5 直接打开某一集
 const deep=+(new URLSearchParams(location.search).get('ep')||(location.hash.match(/ep=(\d+)/)||[])[1]||0);
 if(deep>=1&&deep<=EPS.length)$('startBtn').onclick=()=>play(deep-1);

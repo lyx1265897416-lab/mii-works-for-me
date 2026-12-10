@@ -77,3 +77,9 @@ body:not(.playing) #bar{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body.en-only .only-zh{display:none!important}
 body:not(.en-only) .only-en{display:none!important}
+/* language switch: 中 = Chinese + English subtitles, EN = English-only cut */
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.lang{height:32px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(12,14,20,.42);display:flex;gap:2px;cursor:pointer}
+.lang span{min-width:30px;height:24px;border-radius:999px;display:grid;place-items:center;font-size:12px;color:#d3d6e0;font-family:var(--zh);padding:0 6px}
+body:not(.en-only) .lang [data-l="zh"],body.en-only .lang [data-l="en"]{background:var(--gold);color:#22160b;font-weight:600}
+.lang:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

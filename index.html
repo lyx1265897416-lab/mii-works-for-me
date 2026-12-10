@@ -7,7 +7,7 @@
 <title>Mii Works for Me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="start">
 <div id="stage">
@@ -17,7 +17,8 @@
   <div id="paused" hidden><div><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M8 5.5v13l10.5-6.5z"/></svg></div></div>
   <header id="top">
     <div class="brand"><b>Mii</b><span id="epName"></span></div>
-    <button class="icon" id="menuBtn" aria-label="Episodes" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#eef0f6" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+    <div class="tools"><button class="lang" id="langBtn" aria-label="中文 / English"><span data-l="zh">中</span><span data-l="en">EN</span></button>
+    <button class="icon" id="menuBtn" aria-label="Episodes" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#eef0f6" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div>
   </header>
   <nav id="menu" hidden>
     <div class="lab"><span class="only-zh">选集 · 共 27 集</span><span class="only-en">Episodes · 27</span></div>
@@ -37,7 +38,7 @@
     <h1 class="only-en">Mii works <em>for me.</em></h1>
     <p class="only-zh">主人不敢说的，咪替她说。三个月大的小猫戴上工牌，替 Vicky 去上班，画饼、甩锅、加班一件件挡回去。</p>
     <p class="only-en">What she can't say, Mii says for her. A three-month-old kitten clips on Vicky's badge and takes on empty promises, blame games and overtime.</p>
-    <div class="meta"><span class="only-zh">27 集</span><span class="only-en">27 episodes</span><span class="only-zh">约 20 分钟</span><span class="only-en">≈20 min</span><span class="only-zh">外国演员版</span><span class="only-en">English cast</span><span class="only-zh">中英字幕</span><span class="only-en">Sound on</span></div>
+    <div class="meta"><span class="only-zh">27 集</span><span class="only-en">27 episodes</span><span class="only-zh">约 20 分钟</span><span class="only-en">≈20 min</span><span class="only-zh">外国演员版</span><span class="only-en">English cast</span><span class="only-zh">中英双语字幕</span><span class="only-en">English subtitles</span></div>
     <button class="cta" id="startBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg><span class="only-zh">从第 1 集开始看</span><span class="only-en">Watch from Episode 1</span></button>
     <div class="row">
       <button class="cta ghost" id="continueBtn" hidden></button>
@@ -67,6 +68,6 @@
   </section>
   <div id="toast" hidden></div>
 </div>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
