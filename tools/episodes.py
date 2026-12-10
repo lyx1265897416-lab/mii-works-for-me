@@ -1,0 +1,15 @@
+EN = {
+ 1:"The 11 PM Message", 2:"Mii Won't Eat the Pie", 3:"Paw Prints on Every Page", 4:"Mii Won't Take the Blame",
+ 5:"Weekend Team Hike? Mii Has Sunbathing Plans", 6:"A Three-Hour Meeting, Ended in One Line",
+ 7:"Nobody Leaves Before the Boss? Mii Clocks Out at Six", 8:"Version 8? Mii Picks Version 1",
+ 9:"The Boss Yells. Mii Stares for Ten Seconds.", 10:"Halloween: They Want Mii to Be the Mouse",
+ 11:"Halloween: Mii Goes as the Boss", 12:"A Meeting at Nap Time? Nobody Touches Mii's Nap",
+ 13:"\"You're Nothing Without This Company\" — Mii Says One Thing", 14:"\"You're So Capable\"? Not in the Contract.",
+ 15:"Gossip in the Break Room? Mii Is in the Box", 16:"The New Intern Gets Bullied. Mii Steps In.",
+ 17:"100 \"Got It\"s in the Group Chat. Mii Sends a Paw.", 18:"No Heating? Mii Finds the Warmest Spot in the Office",
+ 19:"Called In on the Weekend? Mii Picks Up", 20:"The Big Boss Visits. Someone Tries to Throw Me Under the Bus",
+ 21:"Singles' Day Eve: Nobody Sleeps Tonight", 22:"Singles' Day: Mii Gets Everyone Out on Time — and Still Wins",
+ 23:"Vivian Cries When No One's Looking", 24:"The Boss Got Yelled At. Now He Wants to Yell at Us.",
+ 25:"Mii Dozes Off at the Desk. Nothing Wakes Mii Up.", 26:"I've Decided: Tomorrow I Go to Work Myself",
+ 27:"This Time, I Go to Work Myself",
+}

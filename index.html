@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1117">
+<title>Mii Works for Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="start">
+<div id="stage">
+  <video id="v" playsinline preload="metadata"></video>
+  <div class="shade"></div>
+  <button id="tap" aria-label="Show controls"></button>
+  <div id="paused" hidden><div><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M8 5.5v13l10.5-6.5z"/></svg></div></div>
+  <header id="top">
+    <div class="brand"><b>Mii</b><span id="epName"></span></div>
+    <button class="icon" id="menuBtn" aria-label="Episodes" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#eef0f6" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  </header>
+  <nav id="menu" hidden>
+    <div class="lab"><span class="only-zh">选集 · 共 27 集</span><span class="only-en">Episodes · 27</span></div>
+    <div id="epList"></div>
+  </nav>
+  <div id="loading" role="status" hidden><span class="spinner"></span><span id="loadingText"></span><button id="retry" hidden></button></div>
+  <div id="bar">
+    <button class="icon" id="playBtn" aria-label="Pause"><svg viewBox="0 0 24 24" fill="#eef0f6" id="playIco"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <div id="time" aria-hidden="true">0:00 / 0:00</div>
+    <div id="track" role="slider" tabindex="0" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i><b id="fill"></b><s id="knob"></s></i></div>
+    <button id="epsBtn" class="chip"><span class="only-zh">选集</span><span class="only-en">Episodes</span></button>
+  </div>
+
+  <section class="card" id="startCard">
+    <div class="kicker">Office Sitcom<span class="only-zh"> · 职场爽剧</span></div>
+    <h1 class="only-zh">咪替我<em>上班</em>。</h1>
+    <h1 class="only-en">Mii works <em>for me.</em></h1>
+    <p class="only-zh">主人不敢说的，咪替她说。三个月大的小猫戴上工牌，替 Vicky 去上班，画饼、甩锅、加班一件件挡回去。</p>
+    <p class="only-en">What she can't say, Mii says for her. A three-month-old kitten clips on Vicky's badge and takes on empty promises, blame games and overtime.</p>
+    <div class="meta"><span class="only-zh">27 集</span><span class="only-en">27 episodes</span><span class="only-zh">约 20 分钟</span><span class="only-en">≈20 min</span><span class="only-zh">外国演员版</span><span class="only-en">English cast</span><span class="only-zh">中英字幕</span><span class="only-en">Sound on</span></div>
+    <button class="cta" id="startBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg><span class="only-zh">从第 1 集开始看</span><span class="only-en">Watch from Episode 1</span></button>
+    <div class="row">
+      <button class="cta ghost" id="continueBtn" hidden></button>
+      <button class="cta ghost" id="startEps"><span class="only-zh">选集</span><span class="only-en">Episodes</span></button>
+    </div>
+  </section>
+
+  <section class="card" id="epCard" hidden>
+    <div class="done" id="epDone"></div>
+    <div class="num" id="epNum"></div>
+    <div class="t" id="epT"></div>
+    <div class="te" id="epTe"></div>
+    <button class="cta" id="epGo"><span class="only-zh">继续观看</span><span class="only-en">Continue</span></button>
+    <div class="count" id="epCount"></div>
+  </section>
+
+  <section class="card" id="endCard" hidden>
+    <div class="kicker"><span class="only-zh">第 27 集 · 完</span><span class="only-en">The end · Episode 27</span></div>
+    <h1 class="only-zh">这一次，<br>换我<em>自己去上班。</em></h1>
+    <h1 class="only-en">This time, <em>I go to work myself.</em></h1>
+    <p class="only-zh">谢谢咪。剩下的，我自己说。</p>
+    <p class="only-en">Thank you, Mii. From here on, I'll speak for myself.</p>
+    <div class="row">
+      <button class="cta ghost" id="endEps"><span class="only-zh">选集</span><span class="only-en">Episodes</span></button>
+      <button class="cta ghost" id="endRestart"><span class="only-zh">从头再看</span><span class="only-en">Watch again</span></button>
+    </div>
+  </section>
+  <div id="toast" hidden></div>
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
